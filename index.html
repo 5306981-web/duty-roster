@@ -1813,6 +1813,51 @@
   .web-note{margin:0;padding:14px 18px 10px;text-align:center;font-size:12px;line-height:1.55;letter-spacing:-.01em;color:var(--ink-2);word-break:keep-all}
   .web-note b{font-weight:700;color:var(--ink-2)}
   @media print{.web-note{display:none !important}}
+
+  /* ── 공개 웹: 맞교대 미리보기 (저장 안 됨) ── */
+  .sh-preview{display:none;margin-top:16px;border-top:1px dashed var(--line);padding-top:14px}
+  body.web-mode .sh-preview{display:block}
+  .sh-preview-h{font-size:11.5px;font-weight:700;color:var(--ink-3);margin-bottom:8px;letter-spacing:.02em}
+  .sh-pv-btn{width:100%;height:48px;border-radius:12px;background:var(--blue-fill);color:#fff;font-family:inherit;font-size:14px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;justify-content:center;gap:7px;transition:transform .12s,opacity .12s}
+  .sh-pv-btn:active{transform:scale(.985);opacity:.88}
+  .mpv-bar-sub{font-weight:600;opacity:.82}
+  body.mpv-on{padding-bottom:calc(var(--tab-h,62px) + 86px)}
+  body.mpv-on .toast{bottom:calc(var(--tab-h,62px) + 82px)}
+  @media (min-width:900px){
+    body.mpv-on{padding-bottom:120px}
+    body.mpv-on .toast{bottom:100px}
+  }
+  .mpv-sub{margin:0;font-size:11.5px;line-height:1.5;color:var(--ink-3);text-align:center;word-break:keep-all}
+  .mpv-same{margin:0;padding:8px 10px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);font-size:12px;color:var(--ink-2);text-align:center;word-break:keep-all}
+  .mpv-same[hidden]{display:none}
+  .mpv-cards{display:flex;flex-direction:column;gap:8px}
+  .mpv-card{border:1px solid var(--line);border-radius:13px;background:var(--surface-2);padding:11px 12px;display:flex;flex-direction:column;gap:7px}
+  .mpv-card[data-level="over"]{border-color:var(--coral)}
+  .mpv-card-hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .mpv-nm{font-size:15px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+  .mpv-badge{flex:0 0 auto;font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:99px;border:1px solid transparent;letter-spacing:-.01em;white-space:nowrap}
+  .mpv-badge.over{background:#FEE2E2;border-color:#FCA5A5;color:#B91C1C}
+  .mpv-badge.soon{background:#FFF1DC;border-color:#F6C27A;color:#B45309}
+  .mpv-badge.ok{background:#E3F7EA;border-color:#9AD9B0;color:#15803D}
+  html[data-theme="slate"] .mpv-badge.over{background:#3A1620;border-color:#7F2438;color:#FFA9BB}
+  html[data-theme="slate"] .mpv-badge.soon{background:#33270F;border-color:#7A5A1E;color:#F5C16C}
+  html[data-theme="slate"] .mpv-badge.ok{background:#10281C;border-color:#22543A;color:#7BE3A6}
+  .mpv-week{display:flex;flex-direction:column;gap:1px}
+  .mpv-wl{font-size:11.5px;font-weight:700;color:var(--ink-2)}
+  .mpv-hrs{font-size:13px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+  .mpv-hrs .from{color:var(--ink-3);font-weight:600}
+  .mpv-hrs .arw{color:var(--ink-3);padding:0 3px}
+  .mpv-hrs .to{font-weight:800}
+  .mpv-card[data-level="over"] .mpv-hrs .to{color:var(--coral-ink)}
+  .mpv-card[data-level="soon"] .mpv-hrs .to{color:var(--amber-ink)}
+  .mpv-det{font-size:11px;color:var(--ink-3);line-height:1.45;font-variant-numeric:tabular-nums}
+  .mpv-note{margin:0;font-size:10.5px;line-height:1.5;color:var(--ink-3);word-break:keep-all}
+  .mpv-actions{display:flex;gap:8px;margin-top:2px}
+  .mpv-actions button{flex:1;height:46px;border-radius:12px;font-family:inherit;font-size:13.5px;font-weight:750}
+  .mpv-actions .mpv-copy{background:var(--blue-fill);color:#fff;flex:1.5}
+  .mpv-actions .mpv-close{background:var(--surface-2);border:1px solid var(--line);color:var(--ink-2)}
+  .mpv-actions button:active{opacity:.86}
+  @media print{.sh-preview,#mpvBar,#mpvModal{display:none !important}}
 </style>
 </head>
 <body>
@@ -1900,6 +1945,10 @@
       <div class="pairbar" id="pairBar" role="status" aria-live="polite">
         <span class="pairbar-tx" id="pairBarTx"></span>
         <button type="button" class="pairbar-x" id="pairBarCancel">취소</button>
+      </div>
+      <div class="pairbar" id="mpvBar" role="status" aria-live="polite">
+        <span class="pairbar-tx" id="mpvBarTx">맞교대 미리보기 중 — 바꿀 날짜를 눌러 주세요 (저장되지 않음)</span>
+        <button type="button" class="pairbar-x" id="mpvBarCancel">취소</button>
       </div>
       <div class="calbar">
         <div class="vswitch" id="viewSwitch" role="group" aria-label="달력 보기 방식">
@@ -2074,8 +2123,33 @@
     </div>
     <p class="sh-note" id="ruleNote"></p>
   </div>
+  <div class="sh-preview" id="shPreview">
+    <div class="sh-preview-h">맞교대 미리보기</div>
+    <button type="button" class="sh-pv-btn" id="shPvBtn">맞교대 미리보기 (저장 안 됨)</button>
+    <p class="sh-note">다른 날짜의 당직자와 맞바꿨을 때 두 사람의 주52시간(일~토)이 어떻게 바뀌는지 미리 계산해 봅니다. 실제 배정은 바뀌지 않습니다.</p>
+  </div>
 </div>
 
+<div class="pairmodal" id="mpvModal" aria-hidden="true">
+  <div class="pairmodal-dim" id="mpvDim"></div>
+  <div class="pairmodal-win" role="dialog" aria-modal="true" aria-labelledby="mpvTitle">
+    <div class="pairmodal-hd">
+      <b id="mpvTitle">맞교대 미리보기 결과</b>
+      <button type="button" class="pairmodal-x" id="mpvX" aria-label="닫기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <p class="mpv-sub">저장되지 않는 미리보기입니다 · 실제 당직 배정은 바뀌지 않습니다</p>
+    <div class="pm-pair" id="mpvPair"></div>
+    <div class="mpv-same" id="mpvSame" hidden></div>
+    <div class="mpv-cards" id="mpvCards"></div>
+    <p class="mpv-note" id="mpvNote"></p>
+    <div class="mpv-actions">
+      <button type="button" class="mpv-copy" id="mpvCopy">요청 문구 복사</button>
+      <button type="button" class="mpv-close" id="mpvClose">닫기</button>
+    </div>
+  </div>
+</div>
 <div class="pairmodal" id="pairModal" aria-hidden="true">
   <div class="pairmodal-dim" id="pairModalDim"></div>
   <div class="pairmodal-win" role="dialog" aria-modal="true" aria-labelledby="pairModalTitle">
@@ -3760,7 +3834,7 @@ window.__DUTY_BOOT__ = function(){
         if(r.curs.length > 1) cls.push("multi");
       }
       if(key===tk) cls.push("today");
-      if(pairMode && key===pairSrc) cls.push("pair-sel");
+      if((pairMode && key===pairSrc) || webPvIsSrc(key)) cls.push("pair-sel");
       var badge = "";
       if(r.hol) badge = '<span class="bdg' + (r.hol.k==="co"?" co":"") + '">' + (r.hol.k==="co"?"회사휴일":"공휴일") + '</span>';
       var namesHtml, tipName;
@@ -4388,7 +4462,7 @@ window.__DUTY_BOOT__ = function(){
       if(r.kind !== "off") cls.push("cnt-" + Math.min(3, Math.max(1, r.curs.length)));
       if(multi) cls.push("multi");
       if(key===tk) cls.push("today");
-      if(pairMode && key===pairSrc) cls.push("pair-sel");
+      if((pairMode && key===pairSrc) || webPvIsSrc(key)) cls.push("pair-sel");
       var tipNm = (r.kind==="off") ? (r.off || offLabel(r)) : recNames(r, "·");
       if(swp) tipNm += " · " + swappedDiff(r);
       var nmHtml;
@@ -4422,6 +4496,7 @@ window.__DUTY_BOOT__ = function(){
   function fillSheet(key){
     var r = schedule[key];
     if(!r) return;
+    webPvSheetSync(r);
     openKey = key;
     document.getElementById("shDate").textContent = r.y + "년 " + r.m + "월 " + r.d + "일 (" + DOW[r.dow] + ")";
 
@@ -4892,6 +4967,7 @@ window.__DUTY_BOOT__ = function(){
     vibe(35);
   }
   function tapDate(key){
+    if(window.__DUTY_WEB__ && webPvTap(key)) return;
     if(pairMode && pairSrc){
       /* 첫 번째로 고른 날짜를 다시 누르면 맞교대 선택 모드를 바로 취소 */
       if(key === pairSrc){ cancelPairMode(false); return; }
@@ -4917,6 +4993,7 @@ window.__DUTY_BOOT__ = function(){
   /* ── 이벤트 ─────────────────────────────── */
   function setTab(t){
     if(t !== "calendar" && (pairMode || pairSrc || pairModalOpen())) cancelPairMode(true);
+    if(t !== "calendar" && webPvOn) webPvStop(true);
     curTab = t;
     var btns = document.querySelectorAll("#tabs button");
     for(var i=0;i<btns.length;i++) btns[i].classList.toggle("on", btns[i].getAttribute("data-tab")===t);
@@ -5210,7 +5287,7 @@ window.__DUTY_BOOT__ = function(){
   });
   /* 화면 회전·창 크기 변경으로 하단 탭바 높이가 바뀌면 플로팅 배너 위치를 다시 맞춘다 */
   window.addEventListener("resize", function(){
-    if(!document.body.classList.contains("pairing")) return;
+    if(!document.body.classList.contains("pairing") && !document.body.classList.contains("mpv-on")) return;
     var tabsEl = document.getElementById("tabs");
     if(tabsEl) document.documentElement.style.setProperty("--tab-h", tabsEl.offsetHeight + "px");
   });
@@ -8439,6 +8516,232 @@ window.__DUTY_BOOT__ = function(){
     box.addEventListener("touchmove", ttdTouchMove, {passive:false});
     box.addEventListener("touchend", ttdTouchEnd, {passive:false});
     box.addEventListener("touchcancel", ttdTouchCancel, {passive:true});
+  })();
+
+  /* ── 공개 웹: 맞교대 미리보기 (저장 안 됨) ─────────────────────────────
+     · 날짜 시트의 [맞교대 미리보기 (저장 안 됨)] → 상대 날짜 선택 → 결과 모달
+     · 주52시간(일~토) 계산은 기존 weekHoursFor()를 그대로 재사용한다
+     · 저장 함수(lsSet·saveOverrides 등)를 전혀 호출하지 않는다 — 미리보기 전용 */
+  var webPvOn = false, webPvSrc = null, webPvText = "";
+
+  function webPvIsSrc(key){ return !!(webPvOn && webPvSrc && key === webPvSrc); }
+
+  function webPvSheetSync(r){
+    var box = document.getElementById("shPreview");
+    if(!box) return;
+    box.style.display = (r && r.kind !== "off") ? "" : "none";
+  }
+
+  function webPvRenderBar(){
+    var bar = document.getElementById("mpvBar");
+    var tx = document.getElementById("mpvBarTx");
+    if(!bar) return;
+    if(!webPvOn || !webPvSrc){
+      bar.classList.remove("on");
+      document.body.classList.remove("mpv-on");
+      return;
+    }
+    var r = schedule[webPvSrc];
+    var nm = (r && r.curs && r.curs[0]) || "";
+    if(tx){
+      tx.innerHTML = '맞교대 미리보기 중 — 바꿀 날짜를 눌러 주세요 (저장되지 않음)'
+        + '<span class="mpv-bar-sub">' + esc(" · " + mdDowLabel(webPvSrc) + " " + nm + " ↔ ?") + '</span>';
+    }
+    var tabsEl = document.getElementById("tabs");
+    document.documentElement.style.setProperty("--tab-h", (tabsEl ? tabsEl.offsetHeight : 62) + "px");
+    bar.classList.add("on");
+    document.body.classList.add("mpv-on");
+  }
+
+  function webPvStart(){
+    if(!window.__DUTY_WEB__ || !openKey) return;
+    var r = schedule[openKey];
+    if(!r || r.kind === "off") return;
+    var key = openKey;
+    closeSheet();
+    if(pairMode || pairSrc) cancelPairMode(true);
+    closePairModal();
+    closeSlotPick();
+    webPvOn = true;
+    webPvSrc = key;
+    webPvRenderBar();
+    render();
+    toast("맞교대 미리보기 · 바꿀 날짜를 눌러 주세요 (저장되지 않음)");
+  }
+
+  function webPvStop(silent){
+    if(!webPvOn && !webPvSrc) return;
+    webPvOn = false;
+    webPvSrc = null;
+    webPvRenderBar();
+    render();
+    if(!silent) toast("맞교대 미리보기를 취소했습니다");
+  }
+
+  function webPvLevelOf(total){
+    if(total > WEEK_LIMIT) return "over";
+    if(total >= 50) return "soon";
+    return "ok";
+  }
+  function webPvLevelText(lv){
+    if(lv === "over") return "52시간 초과";
+    if(lv === "soon") return "50~52시간 임박";
+    return "정상 (여유)";
+  }
+  function webPvDateLabel(key, refKey){
+    var r = schedule[key], rr = schedule[refKey];
+    var base = mdDowLabel(key);
+    return (r && rr && r.y !== rr.y) ? (r.y + "년 " + base) : base;
+  }
+  function webPvWeekShort(w){
+    function md(k){ return parseInt(k.slice(5,7),10) + "/" + parseInt(k.slice(8,10),10); }
+    return md(w.start) + "~" + md(w.end);
+  }
+  /* 두 날짜의 첫 번째 슬롯을 맞바꾼 상태를 시뮬레이션해 두 사람의 주(일~토) 시간을 계산 */
+  function webPvCalc(srcKey, dstKey){
+    var a = schedule[srcKey], b = schedule[dstKey];
+    var na = (a.curs || [])[0] || "", nb = (b.curs || [])[0] || "";
+    var sim = {};
+    var av = (a.curs || []).slice(), bv = (b.curs || []).slice();
+    av[0] = nb; bv[0] = na;
+    sim[srcKey] = av;
+    sim[dstKey] = bv;
+    var weeks = [];
+    [srcKey, dstKey].forEach(function(k){
+      var w = weekRange(k);
+      for(var i=0;i<weeks.length;i++) if(weeks[i].start === w.start) return;
+      weeks.push(w);
+    });
+    weeks.sort(function(x, y){ return x.start < y.start ? -1 : (x.start > y.start ? 1 : 0); });
+    var names = [];
+    if(na) names.push(na);
+    if(nb && nb !== na) names.push(nb);
+    var persons = names.map(function(nm){
+      var rows = [];
+      weeks.forEach(function(w){
+        var before = weekHoursFor(nm, w.start, null);
+        var after = weekHoursFor(nm, w.start, sim);
+        var onB = (before.wdN + before.hdN) > 0, onA = (after.wdN + after.hdN) > 0;
+        if(!onB && !onA) return;
+        rows.push({ w: w, before: before, after: after });
+      });
+      var maxAfter = 0;
+      rows.forEach(function(r){ if(r.after.total > maxAfter) maxAfter = r.after.total; });
+      return { name: nm, rows: rows, maxAfter: maxAfter, level: webPvLevelOf(maxAfter) };
+    });
+    return {
+      srcKey: srcKey, dstKey: dstKey, na: na, nb: nb,
+      la: webPvDateLabel(srcKey, srcKey), lb: webPvDateLabel(dstKey, srcKey),
+      weeks: weeks, persons: persons,
+      multi: ((a.curs || []).length > 1 || (b.curs || []).length > 1),
+      same: (na === nb)
+    };
+  }
+  function webPvPersonSummary(p){
+    var bits = p.rows.map(function(r){
+      return webPvWeekShort(r.w) + " " + fmtHr1(r.before.total) + "h→" + fmtHr1(r.after.total) + "h";
+    });
+    var tail = "";
+    if(p.level === "over") tail = " (주의: 52시간 초과)";
+    else if(p.level === "soon") tail = " (50~52시간 임박)";
+    return p.name + " " + bits.join(", ") + tail;
+  }
+  function webPvCopyText(d){
+    var lines = [];
+    lines.push(d.la + " " + d.na + " ↔ " + d.lb + " " + d.nb + " 맞교대 부탁드립니다.");
+    if(!d.same){
+      lines.push("· " + d.la + " 원래 " + d.na + " → " + d.nb);
+      lines.push("· " + d.lb + " 원래 " + d.nb + " → " + d.na);
+    } else {
+      lines.push("· 두 날짜 모두 " + d.na + " 님 (맞바꿔도 배정 변동 없음)");
+    }
+    lines.push("(주52시간 점검 · 일~토 기준: " + d.persons.map(webPvPersonSummary).join(" / ") + ")");
+    return lines.join("\n");
+  }
+  function webPvRender(d){
+    document.getElementById("mpvPair").innerHTML =
+      '<span class="pm-side"><span class="pm-dt">' + esc(d.la) + '</span> <b class="pm-nm a">' + esc(d.na) + '</b></span>'
+      + ' <i class="pm-arr" aria-hidden="true">↔</i> '
+      + '<span class="pm-side"><span class="pm-dt">' + esc(d.lb) + '</span> <b class="pm-nm b">' + esc(d.nb) + '</b></span>';
+    var sameEl = document.getElementById("mpvSame");
+    if(d.same){
+      sameEl.textContent = "두 날짜 모두 " + d.na + " 님입니다 · 맞바꿔도 배정과 근로시간이 바뀌지 않습니다.";
+      sameEl.hidden = false;
+    } else {
+      sameEl.textContent = "";
+      sameEl.hidden = true;
+    }
+    var html = "";
+    d.persons.forEach(function(p){
+      var rowsHtml = "";
+      p.rows.forEach(function(r){
+        var changed = Math.abs(r.before.total - r.after.total) > 1e-9;
+        var hrs = changed
+          ? '<span class="from">' + fmtHr1(r.before.total) + 'h</span><span class="arw">→</span><span class="to">' + fmtHr1(r.after.total) + 'h</span>'
+          : '<span class="to">' + fmtHr1(r.after.total) + 'h</span> <span class="from">(변동 없음)</span>';
+        rowsHtml += '<div class="mpv-week">'
+          + '<span class="mpv-wl">' + esc(weekLabel(r.w)) + '</span>'
+          + '<span class="mpv-hrs">' + hrs + '</span>'
+          + '<span class="mpv-det">' + esc("변경 후: " + weekBreakdown(r.after)) + '</span>'
+          + '</div>';
+      });
+      html += '<div class="mpv-card" data-name="' + esc(p.name) + '" data-level="' + p.level + '" data-after="' + fmtHr1(p.maxAfter) + '">'
+        + '<div class="mpv-card-hd"><b class="mpv-nm">' + esc(p.name) + '</b>'
+        + '<span class="mpv-badge ' + p.level + '">' + esc(webPvLevelText(p.level)) + '</span></div>'
+        + rowsHtml + '</div>';
+    });
+    document.getElementById("mpvCards").innerHTML = html;
+    var note = "※ " + WEEK_ASSUME_NOTE.replace(/^※\s*/, "") + (d.multi ? " · 여러 명이 배정된 날짜는 첫 번째 당직자 기준으로 계산합니다." : "");
+    document.getElementById("mpvNote").textContent = note;
+  }
+  function webPvOpen(keyB){
+    if(!webPvSrc) return;
+    var d = webPvCalc(webPvSrc, keyB);
+    webPvText = webPvCopyText(d);
+    webPvRender(d);
+    webPvOn = false;
+    webPvSrc = null;
+    webPvRenderBar();
+    render();
+    var m = document.getElementById("mpvModal");
+    m.classList.add("on");
+    m.setAttribute("aria-hidden", "false");
+    try{ document.getElementById("mpvCopy").focus({preventScroll:true}); }catch(e){}
+  }
+  function webPvCloseModal(){
+    var m = document.getElementById("mpvModal");
+    if(!m || !m.classList.contains("on")) return;
+    m.classList.remove("on");
+    m.setAttribute("aria-hidden", "true");
+    webPvText = "";
+  }
+  function webPvTap(key){
+    if(!webPvOn || !webPvSrc) return false;
+    if(key === webPvSrc){ webPvStop(false); return true; }
+    var r = schedule[key];
+    if(!r || r.kind === "off"){ toast("당직이 있는 다른 날짜를 선택해 주세요"); return true; }
+    webPvOpen(key);
+    return true;
+  }
+  (function(){
+    var btn = document.getElementById("shPvBtn");
+    if(btn) btn.addEventListener("click", webPvStart);
+    var cancel = document.getElementById("mpvBarCancel");
+    if(cancel) cancel.addEventListener("click", function(){ webPvStop(false); });
+    ["mpvX", "mpvDim", "mpvClose"].forEach(function(id){
+      var el = document.getElementById(id);
+      if(el) el.addEventListener("click", webPvCloseModal);
+    });
+    var copyBtn = document.getElementById("mpvCopy");
+    if(copyBtn) copyBtn.addEventListener("click", function(){
+      if(!webPvText) return;
+      copyTextToClipboard(webPvText, "맞교대 요청 문구를 복사했습니다");
+    });
+    document.addEventListener("keydown", function(e){
+      if(e.key !== "Escape") return;
+      if(webPvOn) webPvStop(false);
+      webPvCloseModal();
+    });
   })();
 
   /* ── 시작 ───────────────────────────────── */
