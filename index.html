@@ -379,6 +379,16 @@
     background:var(--amber);color:var(--amber-ink);border:1px solid var(--amber-border);
   }
   .cell .bdg.co{background:var(--surface-2);color:var(--ink-2);border-color:var(--line)}
+  /* 저녁만 교대 배지 — 달력 칸의 당직자 이름 아래 */
+  .cell .ev{
+    display:block;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+    font-size:7.4px;font-weight:800;line-height:12px;letter-spacing:-.055em;
+    padding:0 2px;border-radius:4px;
+    background:var(--coral-soft);color:var(--coral-ink);border:1px solid transparent;
+  }
+  .cell.mine .ev{background:rgba(255,255,255,.24);color:#fff;box-shadow:none}
+  .cell .ev.hl{text-decoration:underline;text-decoration-thickness:1.2px;text-underline-offset:1.5px}
+  @media (min-width:900px){ .cell .ev{font-size:10.5px;line-height:15px;padding:0 5px;border-radius:5px} }
 
   .cell.k-holiday,.cell.k-off{background:var(--amber);border-color:var(--amber-border)}
 
@@ -870,6 +880,26 @@
   .sh-actions .reset{background:var(--surface-2);border:1px solid var(--line);color:var(--ink-2)}
   .sh-note{margin-top:10px;font-size:11px;color:var(--ink-3);line-height:1.55}
 
+  /* ── 저녁만 교대 (17:30~20:00) — 날짜 시트 섹션 ── */
+  .sh-eve{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+  .sh-eve[hidden]{display:none}
+  .sh-eve-h{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:750;color:var(--ink-3);letter-spacing:.02em}
+  .sh-eve-h b{font-size:12px;font-weight:800;color:var(--coral-ink);font-variant-numeric:tabular-nums}
+  .sh-eve-cur{margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--coral-soft);border:1px solid var(--line-2);color:var(--coral-ink);font-size:12.5px;font-weight:750;line-height:1.45;word-break:keep-all}
+  .sh-eve-cur.none{background:var(--surface-2);color:var(--ink-3);font-weight:650}
+  .sh-eve-edit{margin-top:4px}
+  .sh-eve-edit label{display:block;font-size:11.5px;font-weight:700;color:var(--ink-3);margin:10px 0 6px}
+  .eve-timerow{display:flex;align-items:center;gap:7px}
+  .eve-timerow input[type="time"]{
+    flex:1;min-width:0;height:46px;border-radius:12px;border:1px solid var(--line);
+    background:var(--surface-2);padding:0 8px;font-family:inherit;font-size:14.5px;font-weight:650;color:var(--ink);
+    text-align:center;-webkit-appearance:none;appearance:none;
+  }
+  .eve-timerow input[type="time"]:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+  .eve-timerow span{flex:0 0 auto;color:var(--ink-3);font-weight:800;font-size:13px}
+  .eve-tag{display:inline-flex;align-items:center;gap:3px;border-radius:7px;background:var(--coral-soft);color:var(--coral-ink);font-size:10.5px;font-weight:750;padding:2px 7px;letter-spacing:-.01em;line-height:1.35;white-space:nowrap;max-width:100%}
+  html[data-theme="slate"] .eve-tag{box-shadow:inset 0 0 0 1px #4A2333}
+
   .toast{
     position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));z-index:80;
     transform:translate(-50%,10px);opacity:0;pointer-events:none;
@@ -1293,6 +1323,12 @@
   html[data-theme="slate"] .ycell .sw{box-shadow:0 0 0 1px rgba(255,255,255,.2)}
   .ycell.mine .sw{background:#fff;color:#1D4ED8}
   .ycell.mine.k-holiday .sw{color:#BE123C}
+  /* 연간 카드의 저녁 교대 표시 (화면 전용) */
+  .ycell .eveb{
+    position:absolute;left:1px;top:1px;z-index:1;font-size:6.4px;font-weight:800;line-height:1;
+    color:var(--coral-ink);letter-spacing:-.06em;pointer-events:none;
+  }
+  .ycell.mine .eveb{color:#fff}
   .ynote{margin:7px 2px 0;display:flex;flex-direction:column;gap:2px}
   .ynote span{font-size:10px;color:var(--ink-3);line-height:1.35;letter-spacing:-.02em}
   .ynote span.star{color:var(--coral-ink);font-weight:650}
@@ -1481,6 +1517,7 @@
   table.pm-days td.n.cnt-2 .nmblk{gap:.15mm}
   table.pm-days td.n.cnt-2 .nmblk .nmx{font-size:9.6pt;line-height:1.16}
   table.pm-days td.n.cnt-3 .nmblk .nmx{font-size:8pt;line-height:1.1;letter-spacing:-.055em}
+  table.pm-days td.n .nm-eve{display:block;font-size:7pt;font-weight:800;color:#B01B2E;letter-spacing:-.03em;line-height:1.15;margin-top:.2mm;white-space:nowrap}
   table.pm-days td.d{width:6.5%}
   table.pm-days td.w{width:7%}
   table.pm-days td.n{width:19%}
@@ -1504,6 +1541,9 @@
   table.py td.dt.cnt-1 .nms .nn{font-size:9.4pt;line-height:1}
   table.py td.dt.cnt-2 .nms .nn{font-size:5.3pt;line-height:1}
   table.py td.dt.cnt-3 .nms .nn{font-size:4pt;line-height:.92;letter-spacing:-.07em}
+  /* 연간 표 — 저녁 교대 표시(칸 아래 작은 글씨, 이름 블록은 그 위로 올린다) */
+  table.py td.dt .ne{position:absolute;left:0;right:0;bottom:.25mm;z-index:2;text-align:center;font-size:3.5pt;line-height:1;font-weight:800;color:#9F1239;letter-spacing:-.06em;white-space:nowrap;overflow:hidden}
+  table.py td.dt.has-eve .nms{bottom:1.15mm}
 
   /* 2명 정·부 분리 설정 UI */
   .pairy{margin-top:14px;padding-top:12px;border-top:1px solid var(--line-2)}
@@ -1633,6 +1673,7 @@
   .wc-nm.wc-n2 .wc-name{font-size:12pt;line-height:1.24}
   .wc-nm.wc-n3 .wc-name{font-size:10pt;line-height:1.2}
   .wc-name.wc-hl{display:inline-block;background:#FFE066;border-radius:1.1mm;padding:0 1.2mm;line-height:1.14}
+  .wc-eve{display:block;font-size:7.6pt;font-weight:800;color:#B01B2E;letter-spacing:-.03em;line-height:1.15;margin-top:.4mm;white-space:nowrap}
   .wc-off{font-size:11.5pt;font-weight:800;color:#B01B2E;letter-spacing:-.02em}
   table.wc-cal tr.wc-row-note td{height:6mm;background:#fff}
   .wc-ntx{font-size:8.4pt;font-weight:800;color:#177A4B;letter-spacing:-.02em;white-space:nowrap}
@@ -1809,6 +1850,7 @@
   body.web-mode #yrAdd,
   body.web-mode #shSwap,
   body.web-mode #shRule,
+  body.web-mode #shEveEdit,
   body.web-mode #draftBanner{display:none !important}
   .web-note{margin:0;padding:14px 18px 10px;text-align:center;font-size:12px;line-height:1.55;letter-spacing:-.01em;color:var(--ink-2);word-break:keep-all}
   .web-note b{font-weight:700;color:var(--ink-2)}
@@ -2107,6 +2149,26 @@
       <button type="button" class="reset" id="swapReset">원복</button>
     </div>
     <p class="sh-note" id="shNote">이 날짜만 당직자를 바꾸고, 순번 자체는 그대로 둡니다. 각 줄의 [⇄ 맞교대]를 누른 뒤 다른 날짜를 고르면 그 슬롯의 당직자끼리 1:1로 바뀝니다.</p>
+  </div>
+  <div class="sh-eve" id="shEve" hidden>
+    <div class="sh-eve-h"><span>저녁만 교대</span><b id="shEveTimeLab">17:30~20:00</b></div>
+    <div class="sh-eve-cur none" id="shEveCur">—</div>
+    <div class="sh-eve-edit" id="shEveEdit">
+      <label for="eveWhoSel">저녁 교대자</label>
+      <div class="selwrap"><select id="eveWhoSel" data-custom-select data-title="저녁 교대자 선택"></select><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div>
+      <label for="eveStart">저녁 근무 시간</label>
+      <div class="eve-timerow">
+        <input type="time" id="eveStart" step="300" value="17:30" aria-label="저녁 교대 시작 시간" />
+        <span>~</span>
+        <input type="time" id="eveEnd" step="300" value="20:00" aria-label="저녁 교대 종료 시간" />
+      </div>
+      <div class="sh-wk" id="eveWarn" hidden></div>
+      <div class="sh-actions">
+        <button type="button" class="save" id="eveSave">저녁 교대 저장</button>
+        <button type="button" class="reset" id="eveReset">없음(원래대로)</button>
+      </div>
+      <p class="sh-note" id="eveNote">선택한 사람만 저녁 시간에 근무하고, 원래 평일당직자는 그 시간만큼 일찍 끝납니다. 주52시간 계산에서 원 당직자의 평일 연장 2.5h가 빠지고 저녁 교대자에게 그 시간이 더해집니다.</p>
+    </div>
   </div>
   <div class="sh-rule" id="shRule">
     <div class="sh-rule-h">근무 구분 변경</div>
@@ -3330,6 +3392,52 @@ window.__DUTY_BOOT__ = function(){
   }
 
   var swapsCache = loadPrefix("swap_");
+  /* ── 저녁만 교대 (eve_YYYY-MM-DD) ─────────────────────────────
+     17:30~20:00(기본 2.5h)만 다른 사람이 대신 근무한다. 저장값은 {"who":"박재석","time":"17:30~20:00"} JSON.
+     · 그 날 주간 당직자(curs)는 저녁 시간만큼 평일 연장에서 빠지고(최소 0h), 저녁 교대자에게 그 시간이 더해진다.
+     · 교대자가 그 날 주간 당직자 본인이면 중복 가산하지 않는다(합계는 기존 2.5h 그대로). */
+  var EVE_DEF_START = "17:30", EVE_DEF_END = "20:00", EVE_DEF_TIME = "17:30~20:00";
+  var evesCache = loadPrefix("eve_");
+  function padEveHm(s){
+    var m = String(s == null ? "" : s).trim().match(/^(\d{1,2})\s*[:：]\s*(\d{2})$/);
+    if(!m) return "";
+    var h = parseInt(m[1], 10), n = parseInt(m[2], 10);
+    if(h > 23 || n > 59) return "";
+    return pad2(h) + ":" + pad2(n);
+  }
+  function parseEveTime(t){
+    var m = String(t == null ? "" : t).replace(/[～〜]/g, "~").match(/(\d{1,2})\s*[:：]\s*(\d{2})\s*~\s*(\d{1,2})\s*[:：]\s*(\d{2})/);
+    if(!m) return null;
+    var s = padEveHm(m[1] + ":" + m[2]), e = padEveHm(m[3] + ":" + m[4]);
+    if(!s || !e) return null;
+    var dm = (parseInt(e.slice(0,2),10)*60 + parseInt(e.slice(3,5),10)) - (parseInt(s.slice(0,2),10)*60 + parseInt(s.slice(3,5),10));
+    if(dm <= 0 || dm > 12*60) return null;
+    return { start: s, end: e, text: s + "~" + e, hours: dm / 60 };
+  }
+  function normEveTime(t){
+    var p = parseEveTime(t);
+    return p ? p.text : EVE_DEF_TIME;
+  }
+  function eveHoursOf(t){
+    var p = parseEveTime(t);
+    return p ? p.hours : 2.5;
+  }
+  /* 저장값(문자열 또는 이미 읽은 값) → { who, time, hours } */
+  function parseEveVal(v){
+    if(!v) return null;
+    var o = v;
+    if(typeof v === "string"){
+      try{ o = JSON.parse(v); }catch(e){ return null; }
+    }
+    if(!o || typeof o !== "object") return null;
+    var who = Array.isArray(o.who) ? String(o.who[0] || "") : String(o.who || o.name || "");
+    who = who.trim();
+    if(!who) return null;
+    var p = parseEveTime(o.time) || parseEveTime((o.start && o.end) ? (o.start + "~" + o.end) : "");
+    return { who: who, time: p ? p.text : EVE_DEF_TIME, hours: p ? p.hours : 2.5 };
+  }
+  function eveOfRec(r){ return (r && r.kind === "weekday" && r.eve) ? r.eve : null; }
+  function recEveHas(r, name){ var e = eveOfRec(r); return !!(e && name && e.who === name); }
   function slotsEqual(a, b){
     if(!a || !b || a.length !== b.length) return false;
     for(var i=0;i<a.length;i++) if(a[i] !== b[i]) return false;
@@ -3370,7 +3478,7 @@ window.__DUTY_BOOT__ = function(){
     for(var k in map){
       var rec = map[k];
       if(!Array.isArray(rec.whos)) rec.whos = [];
-      if(rec.kind === "off"){ rec.defCurs = []; rec.curs = []; rec.userSwap = false; rec.defSwap = false; rec.swapped = false; continue; }
+      if(rec.kind === "off"){ rec.defCurs = []; rec.curs = []; rec.userSwap = false; rec.defSwap = false; rec.swapped = false; rec.eve = null; continue; }
       var def = defaultCursOf(rec);
       rec.defCurs = def;
       rec.curs = def.slice();
@@ -3390,6 +3498,8 @@ window.__DUTY_BOOT__ = function(){
         rec.userSwap = true;
       }
       rec.swapped = !slotsEqual(rec.whos, rec.curs);
+      /* 저녁만 교대 — 평일당직 날짜에만 적용 */
+      rec.eve = (rec.kind === "weekday") ? parseEveVal(evesCache[k]) : null;
     }
     return map;
   }
@@ -3431,7 +3541,7 @@ window.__DUTY_BOOT__ = function(){
             + 휴일당직(kind==="holiday") 횟수 × 8h (09:00~18:00 9h − 점심 1h)
      > 52h 강한 경고 · 50~52h 임박 주의 · < 50h 경고 없음 */
   var WEEK_WD_EXT = 2.5, WEEK_HD_ADD = 8, WEEK_LIMIT = 52;
-  var WEEK_ASSUME_NOTE = "※ 일~토 기준 추정치 (평일당직 연장 2.5h·휴일당직 8h, 저녁 휴게·연차 미반영)";
+  var WEEK_ASSUME_NOTE = "※ 일~토 기준 추정치 (평일당직 연장 2.5h·휴일당직 8h·저녁 교대 반영, 저녁 휴게·연차 미반영)";
 
   function weekRange(key){
     var dw = dowOf(key);
@@ -3444,10 +3554,11 @@ window.__DUTY_BOOT__ = function(){
   function weekLabel(h){
     return mdDowLabel(h.start) + "~" + mdDowLabel(h.end);
   }
-  /* simOverrides: { "YYYY-MM-DD": "변경 후 당직자 이름" } — 변경 후 상태를 그대로 계산 */
-  function weekHoursFor(person, refKey, simOverrides){
+  /* simOverrides: { "YYYY-MM-DD": "변경 후 당직자 이름" } — 변경 후 상태를 그대로 계산
+     simEves: { "YYYY-MM-DD": { who, time } | null } — 저장 전 저녁 교대값을 미리 계산할 때 */
+  function weekHoursFor(person, refKey, simOverrides, simEves){
     var w = weekRange(refKey);
-    var baseH = 0, wdN = 0, hdN = 0;
+    var baseH = 0, wdN = 0, hdN = 0, wdExt = 0, hdAdd = 0;
     for(var i=0;i<7;i++){
       var k = keyAdd(w.start, i);
       var dw = dowOf(k);
@@ -3461,13 +3572,29 @@ window.__DUTY_BOOT__ = function(){
         curList = (r && r.curs) ? r.curs : [];
       }
       if(dw >= 1 && dw <= 5 && kind === "weekday") baseH += 8;
-      if(kind !== "off" && curList.indexOf(person) >= 0){
-        if(kind === "weekday") wdN++;
-        else if(kind === "holiday") hdN++;
+      if(kind === "weekday"){
+        var ev = null;
+        if(r && r.kind !== "off"){
+          ev = r.eve || null;
+          if(simEves && Object.prototype.hasOwnProperty.call(simEves, k)) ev = simEves[k] || null;
+        }
+        var evH = ev ? eveHoursOf(ev.time) : 0;
+        var onDay = curList.indexOf(person) >= 0;
+        var onEve = !!(ev && ev.who === person);
+        if(onDay){
+          wdN++;
+          if(onEve) wdExt += WEEK_WD_EXT;                                  /* 주간 본인이 저녁까지: 기존 2.5h 그대로 */
+          else wdExt += evH > 0 ? Math.max(0, WEEK_WD_EXT - evH) : WEEK_WD_EXT;
+        } else if(onEve){
+          wdN++;
+          wdExt += evH;
+        }
+      } else if(kind === "holiday"){
+        if(curList.indexOf(person) >= 0){ hdN++; hdAdd += WEEK_HD_ADD; }
       }
     }
-    return { start:w.start, end:w.end, baseH:baseH, wdN:wdN, hdN:hdN,
-             total: baseH + wdN*WEEK_WD_EXT + hdN*WEEK_HD_ADD };
+    return { start:w.start, end:w.end, baseH:baseH, wdN:wdN, hdN:hdN, wdExt:wdExt, hdAdd:hdAdd,
+             total: baseH + wdExt + hdAdd };
   }
   function weekWarnLevel(total){
     if(total > WEEK_LIMIT) return "over";
@@ -3482,8 +3609,8 @@ window.__DUTY_BOOT__ = function(){
   }
   function weekBreakdown(h){
     var parts = ["기본 " + fmtHr(h.baseH) + "h"];
-    if(h.hdN > 0) parts.push("휴일 " + fmtHr(h.hdN*WEEK_HD_ADD) + "h");
-    if(h.wdN > 0) parts.push("평일 연장 " + fmtHr(h.wdN*WEEK_WD_EXT) + "h");
+    if(h.hdAdd > 0) parts.push("휴일 " + fmtHr(h.hdAdd) + "h");
+    if(h.wdExt > 0) parts.push("평일 연장 " + fmtHr(h.wdExt) + "h");
     return parts.join(" + ");
   }
   /* items: [{ name, h }] — 50시간 이상만 경고 박스로, 없으면 빈 문자열 */
@@ -3524,7 +3651,7 @@ window.__DUTY_BOOT__ = function(){
   /* 연간 보기·인쇄 미리보기 캐시 판정용 — 결과에 영향을 주는 상태를 한 줄로 요약 */
   function stateSigText(){
     return [JSON.stringify(activeConfig()), JSON.stringify(orderCfg), JSON.stringify(overrides),
-            JSON.stringify(swapsCache), lastYear(), JSON.stringify(meta), hlTarget].join("|");
+            JSON.stringify(swapsCache), JSON.stringify(evesCache), lastYear(), JSON.stringify(meta), hlTarget].join("|");
   }
 
   var schedule = null;
@@ -3553,7 +3680,7 @@ window.__DUTY_BOOT__ = function(){
     var cfg = activeConfig();
     var key = schedKeyOf(cfg);
     schedule = applySwaps(buildScheduleCached(cfg, key));
-    var dk = key + "|" + JSON.stringify(swapsCache);
+    var dk = key + "|" + JSON.stringify(swapsCache) + "|" + JSON.stringify(evesCache);
     if(datesCache.key !== dk) datesCache = { key: dk, map: {} };
     return schedule;
   }
@@ -3565,7 +3692,8 @@ window.__DUTY_BOOT__ = function(){
     if(datesCache.map[ck]) return datesCache.map[ck];
     for(var k in schedule){
       var r = schedule[k];
-      if(r.kind==="off" || (r.curs || []).indexOf(name) < 0) continue;
+      if(r.kind==="off") continue;
+      if((r.curs || []).indexOf(name) < 0 && !recEveHas(r, name)) continue;
       if(year && r.y !== year) continue;
       out.push(r);
     }
@@ -3770,6 +3898,7 @@ window.__DUTY_BOOT__ = function(){
     el.innerHTML = curYear + "-" + pad2(m) + "-" + pad2(d) + " <i>(" + DOW[next.dow] + ")</i>";
     metaGb.innerHTML = '<span class="tag ' + (holiday?"hd":"wd") + '">' + (holiday?"휴일당직":"평일당직") + '</span>'
       + '<span class="nx-names">' + esc(recNames(next, " · ")) + '</span>'
+      + (eveOfRec(next) ? '<span class="eve-tag">저녁 ' + esc(eveOfRec(next).who) + ' · ' + esc(eveOfRec(next).time) + '</span>' : '')
       + (timeTxt(holiday ? "hd" : "wd") ? '<span>' + esc(timeTxt(holiday ? "hd" : "wd")) + '</span>' : '')
       + (isSwapped(next) ? swappedPill(next) : '');
     var diff = daysFrom(tk, next.key);
@@ -3827,7 +3956,7 @@ window.__DUTY_BOOT__ = function(){
       var cls = ["cell","k-"+r.kind];
       if(r.dow===0) cls.push("sun");
       if(r.dow===6) cls.push("sat");
-      if(recHas(r, hlTarget)) cls.push("mine");
+      if(recHas(r, hlTarget) || recEveHas(r, hlTarget)) cls.push("mine");
       if(isSwapped(r)) cls.push("swp");
       if(r.kind !== "off"){
         cls.push("k-m" + r.curs.length, "cnt-" + Math.min(3, Math.max(1, r.curs.length)));
@@ -3837,6 +3966,7 @@ window.__DUTY_BOOT__ = function(){
       if((pairMode && key===pairSrc) || webPvIsSrc(key)) cls.push("pair-sel");
       var badge = "";
       if(r.hol) badge = '<span class="bdg' + (r.hol.k==="co"?" co":"") + '">' + (r.hol.k==="co"?"회사휴일":"공휴일") + '</span>';
+      var eve = eveOfRec(r);
       var namesHtml, tipName;
       if(r.kind==="off"){
         namesHtml = '<span class="nm">' + esc(offLabel(r)) + '</span>';
@@ -3848,10 +3978,12 @@ window.__DUTY_BOOT__ = function(){
         }).join("") + '</span>';
         tipName = r.curs.join("·");
       }
+      if(eve) tipName += " · 저녁 " + eve.who + " " + eve.time;
       if(isSwapped(r)) tipName += " · " + swappedDiff(r);
       html += '<button type="button" class="' + cls.join(" ") + '" data-date="' + key + '" title="' + key + ' ' + esc(tipName) + '">'
         + '<span class="dn">' + d + '</span>'
         + namesHtml
+        + (eve ? '<span class="ev' + (eve.who === hlTarget ? ' hl' : '') + '">' + esc("저녁 " + eve.who) + '</span>' : '')
         + badge
         + (isSwapped(r) ? '<span class="sw" aria-hidden="true">⇄</span>' : '')
         + '</button>';
@@ -4015,17 +4147,23 @@ window.__DUTY_BOOT__ = function(){
       var holiday = r.kind==="holiday";
       var isMac = macs[r.key]==="1";
       var swp = isSwapped(r);
+      var ev = eveOfRec(r);
+      var eveOnly = !!(ev && ev.who === hlTarget && (r.curs || []).indexOf(hlTarget) < 0);
+      var timeShow = eveOnly ? ev.time : timeTxt(holiday?"hd":"wd");
       html += '<article class="mcard ' + (holiday?"is-holiday":"is-weekday") + (r.key===nextK?" is-next":"") + (swp?" is-swapped":"") + '" data-date="' + r.key + '">'
         + '<div class="m-top">'
         +   '<div class="m-date"><b>' + pad2(r.m) + '.' + pad2(r.d) + '</b><span>' + DOW[r.dow] + '</span></div>'
         +   '<div class="m-info">'
-        +     '<div class="m-l1"><span class="tag ' + (holiday?"hd":"wd") + '">' + (holiday?"휴일당직":"평일당직") + '</span>'
-        +       (timeTxt(holiday?"hd":"wd") ? '<span class="m-time">' + esc(timeTxt(holiday?"hd":"wd")) + '</span>' : '')
+        +     '<div class="m-l1"><span class="tag ' + (holiday?"hd":"wd") + '">' + (eveOnly ? "평일당직 · 저녁" : (holiday?"휴일당직":"평일당직")) + '</span>'
+        +       (timeShow ? '<span class="m-time">' + esc(timeShow) + '</span>' : '')
+        +       (ev ? '<span class="eve-tag">저녁 ' + esc(ev.who) + ' · ' + esc(ev.time) + '</span>' : '')
         +       (swp ? swappedPill(r) : '') + '</div>'
         +     '<div class="m-reason">' + esc(reasonOf(r)) + '</div>'
-        +     ((r.curs || []).filter(function(nm){ return nm !== hlTarget; }).length
-                ? '<div class="m-mates">함께 근무: ' + esc((r.curs || []).filter(function(nm){ return nm !== hlTarget; }).join("·")) + '</div>'
-                : '')
+        +     (eveOnly
+                ? ((r.curs || []).length ? '<div class="m-mates">주간 당직: ' + esc((r.curs || []).join("·")) + '</div>' : '')
+                : ((r.curs || []).filter(function(nm){ return nm !== hlTarget; }).length
+                    ? '<div class="m-mates">함께 근무: ' + esc((r.curs || []).filter(function(nm){ return nm !== hlTarget; }).join("·")) + '</div>'
+                    : ''))
         +   '</div>'
         + '</div>'
         + (showMac
@@ -4454,7 +4592,7 @@ window.__DUTY_BOOT__ = function(){
       var cls = ["ycell","k-"+r.kind];
       if(r.dow===0) cls.push("sun");
       if(r.dow===6) cls.push("sat");
-      var hasMe = recHas(r, hlTarget);
+      var hasMe = recHas(r, hlTarget) || recEveHas(r, hlTarget);
       if(hasMe){ cls.push("mine"); count++; }
       var swp = isSwapped(r);
       if(swp) cls.push("swp");
@@ -4463,7 +4601,10 @@ window.__DUTY_BOOT__ = function(){
       if(multi) cls.push("multi");
       if(key===tk) cls.push("today");
       if((pairMode && key===pairSrc) || webPvIsSrc(key)) cls.push("pair-sel");
+      var eveY = eveOfRec(r);
+      if(eveY) cls.push("has-eve");
       var tipNm = (r.kind==="off") ? (r.off || offLabel(r)) : recNames(r, "·");
+      if(eveY) tipNm += " · 저녁 " + eveY.who + " " + eveY.time;
       if(swp) tipNm += " · " + swappedDiff(r);
       var nmHtml;
       if(r.kind === "off"){
@@ -4477,6 +4618,7 @@ window.__DUTY_BOOT__ = function(){
       }
       cells += '<button type="button" class="' + cls.join(" ") + '" data-date="' + key + '"'
         + ' aria-label="' + esc(key + " " + tipNm) + '">'
+        + (eveY ? '<span class="eveb" aria-hidden="true">저녁</span>' : '')
         + '<b>' + d + '</b>' + nmHtml
         + (swp ? '<span class="sw" aria-hidden="true">⇄</span>' : '') + '</button>';
     }
@@ -4541,6 +4683,8 @@ window.__DUTY_BOOT__ = function(){
       document.getElementById("slotRows").innerHTML = "";
       if(dup){ dup.hidden = true; dup.innerHTML = ""; }
       if(warn){ warn.hidden = true; warn.innerHTML = ""; }
+      var ebox0 = document.getElementById("shEve");
+      if(ebox0) ebox0.hidden = true;
       fillRule(r);
       updateSheetWarn();
       return;
@@ -4582,7 +4726,88 @@ window.__DUTY_BOOT__ = function(){
       document.getElementById("shNote").textContent = "이 날짜만 당직자를 바꾸고, 순번 자체는 그대로 둡니다. 각 줄의 [⇄ 맞교대]를 누른 뒤 다른 날짜를 고르면 그 슬롯의 당직자끼리 1:1로 바뀝니다.";
     }
     fillRule(r);
+    fillEve(r);
     updateSheetWarn();
+  }
+
+  /* ── 저녁만 교대 섹션 ─────────────────────── */
+  function fillEve(r){
+    var box = document.getElementById("shEve");
+    if(!box) return;
+    var show = !!(r && r.kind === "weekday");
+    box.hidden = !show;
+    if(!show) return;
+    var ev = eveOfRec(r);
+    var memAll = activeMembers().slice();
+    if(ev && memAll.indexOf(ev.who) < 0) memAll.push(ev.who);
+    var sel = document.getElementById("eveWhoSel");
+    var opts = '<option value="">없음 (원래대로)</option>' + memAll.map(function(nm){
+      return '<option value="' + esc(nm) + '">' + esc(nm) + '</option>';
+    }).join("");
+    if(sel.getAttribute("data-sig") !== opts){ sel.innerHTML = opts; sel.setAttribute("data-sig", opts); }
+    sel.value = ev ? ev.who : "";
+    var pt = ev ? parseEveTime(ev.time) : null;
+    document.getElementById("eveStart").value = pt ? pt.start : EVE_DEF_START;
+    document.getElementById("eveEnd").value = pt ? pt.end : EVE_DEF_END;
+    paintEveCur(r);
+    CustomSelect.syncAll(box);
+  }
+  function paintEveCur(r){
+    var ev = eveOfRec(r);
+    var cur = document.getElementById("shEveCur");
+    var lab = document.getElementById("shEveTimeLab");
+    if(!cur) return;
+    if(ev){
+      cur.className = "sh-eve-cur";
+      cur.textContent = ev.who + " · " + ev.time + (r.curs && r.curs.length ? " (주간 " + r.curs.join("·") + ")" : "");
+    } else {
+      cur.className = "sh-eve-cur none";
+      cur.textContent = "저녁 교대 없음 · 평일당직 기본 시간 그대로";
+    }
+    if(lab) lab.textContent = ev ? ev.time : EVE_DEF_TIME;
+  }
+  function readEveForm(){
+    var sel = document.getElementById("eveWhoSel");
+    var who = sel ? (sel.value || "") : "";
+    var s = padEveHm(document.getElementById("eveStart").value);
+    var e = padEveHm(document.getElementById("eveEnd").value);
+    var p = parseEveTime(s + "~" + e);
+    return { who: who, start: s, end: e, time: p ? p.text : "", hours: p ? p.hours : 0, valid: !!(s && e && p) };
+  }
+  function setEveValue(key, who, time){
+    if(!who){ lsDel("eve_" + key); delete evesCache[key]; return; }
+    var j = JSON.stringify({ who: who, time: normEveTime(time) });
+    lsSet("eve_" + key, j);
+    evesCache[key] = j;
+  }
+  function afterEveChange(msg){
+    evesCache = loadPrefix("eve_");
+    render();
+    toast(msg);
+    vibe(25);
+  }
+  function saveEve(){
+    if(!openKey) return;
+    var r = schedule[openKey];
+    if(!r || r.kind !== "weekday") return;
+    var f = readEveForm();
+    if(!f.who){
+      if(!eveOfRec(r)){ toast("저녁 교대가 없습니다"); return; }
+      setEveValue(openKey, null, null);
+      afterEveChange(r.m + "월 " + r.d + "일 (" + DOW[r.dow] + ") 저녁 교대를 해제했습니다");
+      return;
+    }
+    if(!f.valid){ toast("저녁 시간을 확인해 주세요 · 종료 시간이 시작 시간보다 늦어야 합니다"); return; }
+    setEveValue(openKey, f.who, f.time);
+    afterEveChange(r.m + "월 " + r.d + "일 (" + DOW[r.dow] + ") 저녁 교대를 저장했습니다 · " + f.who + " " + f.time);
+  }
+  function resetEve(){
+    if(!openKey) return;
+    var r = schedule[openKey];
+    if(!r || r.kind !== "weekday") return;
+    if(!eveOfRec(r)){ toast("이미 저녁 교대가 없습니다"); return; }
+    setEveValue(openKey, null, null);
+    afterEveChange(r.m + "월 " + r.d + "일 (" + DOW[r.dow] + ") 저녁 교대를 해제했습니다");
   }
 
   function slotSelections(){
@@ -4592,14 +4817,16 @@ window.__DUTY_BOOT__ = function(){
     return out;
   }
 
-  /* 날짜 시트 — 슬롯 드롭다운 값 기준으로 그 주(일~토) 예상 시간과 같은 날 중복을 실시간 표시 */
+  /* 날짜 시트 — 슬롯 드롭다운·저녁 교대값 기준으로 그 주(일~토) 예상 시간과 같은 날 중복을 실시간 표시 */
   function updateSheetWarn(){
     var box = document.getElementById("swapWarn");
-    if(!box) return;
+    var box2 = document.getElementById("eveWarn");
+    if(!box && !box2) return;
     var dupEl = document.getElementById("shDup");
     var r = openKey ? schedule[openKey] : null;
     if(!r || r.kind === "off"){
-      box.innerHTML = ""; box.hidden = true;
+      if(box){ box.innerHTML = ""; box.hidden = true; }
+      if(box2){ box2.innerHTML = ""; box2.hidden = true; }
       if(dupEl){ dupEl.innerHTML = ""; dupEl.hidden = true; }
       return;
     }
@@ -4624,18 +4851,31 @@ window.__DUTY_BOOT__ = function(){
       rows[i].classList.toggle("dup", !!(v && counts[v] > 1));
       rows[i].classList.toggle("changed", v !== r.whos[i]);
     }
+    /* 변경 후 상태 시뮬레이션 — 슬롯 선택값 + 저녁 교대 입력값을 함께 반영 */
+    var sim = {};
+    sim[openKey] = vals.slice();
+    var simEves = {};
+    var ebox = document.getElementById("shEve");
+    if(r.kind === "weekday" && ebox && !ebox.hidden){
+      var f = readEveForm();
+      simEves[openKey] = f.who ? { who: f.who, time: f.valid ? f.time : EVE_DEF_TIME } : null;
+    }
     var seen = {}, items = [];
-    vals.forEach(function(val){
-      if(!val || seen[val]) return;
-      seen[val] = 1;
-      var sim = {};
-      sim[openKey] = vals;
-      var h = weekHoursFor(val, openKey, sim);
-      items.push({ name: val, h: h });
-    });
+    function addItem(nm){
+      if(!nm || seen[nm]) return;
+      seen[nm] = 1;
+      items.push({ name: nm, h: weekHoursFor(nm, openKey, sim, simEves) });
+    }
+    vals.forEach(addItem);
+    var evSaved = eveOfRec(r);
+    if(evSaved) addItem(evSaved.who);
+    if(r.kind === "weekday" && ebox && !ebox.hidden){
+      var f2 = readEveForm();
+      addItem(f2.who);
+    }
     var html = weekWarnHtml(items);
-    box.innerHTML = html;
-    box.hidden = !html;
+    if(box){ box.innerHTML = html; box.hidden = !html; }
+    if(box2){ box2.innerHTML = html; box2.hidden = !html; }
   }
 
   /* ── 근무 구분 변경 ─────────────────── */  /* ── 근무 구분 변경 ─────────────────── */
@@ -5338,6 +5578,16 @@ window.__DUTY_BOOT__ = function(){
     toast(r.m + "월 " + r.d + "일 (" + DOW[r.dow] + ") 이전 상태로 원복했습니다");
   });
 
+  /* 저녁만 교대 — 입력값이 바뀌면 주52시간 경고를 바로 다시 계산, [저장]으로 반영 */
+  document.getElementById("shEve").addEventListener("change", function(e){
+    if(e.target && (e.target.id === "eveWhoSel" || e.target.id === "eveStart" || e.target.id === "eveEnd")) updateSheetWarn();
+  });
+  document.getElementById("shEve").addEventListener("input", function(e){
+    if(e.target && (e.target.id === "eveStart" || e.target.id === "eveEnd")) updateSheetWarn();
+  });
+  document.getElementById("eveSave").addEventListener("click", saveEve);
+  document.getElementById("eveReset").addEventListener("click", resetEve);
+
   document.getElementById("mineFilters").addEventListener("click", function(e){
     var b = e.target.closest("button[data-f]");
     if(!b) return;
@@ -5514,7 +5764,7 @@ window.__DUTY_BOOT__ = function(){
     if(!k) return false;
     if(k === "team_config_v1" || k === "roster_order_v1" || k === "holiday_overrides_v1" || k === "years_extra_v1"
        || k === "roster_meta_v1" || k === "theme" || k === "theme_light" || k === "highlight_target_v1") return true;
-    return k.indexOf("swap_") === 0 || k.indexOf("mac_") === 0 || k.indexOf("check_") === 0;
+    return k.indexOf("swap_") === 0 || k.indexOf("eve_") === 0 || k.indexOf("mac_") === 0 || k.indexOf("check_") === 0;
   }
   function appStorageKeys(){
     var out = [];
@@ -5930,6 +6180,14 @@ window.__DUTY_BOOT__ = function(){
       else if(star) out.push({ sort:k2, ord:0, text:"★ " + nm + "(" + shortMD(k2) + ")" });
       else out.push({ sort:k2, ord:0, text:"◎ " + nm + "(" + shortMD(k2) + ")" });
     }
+
+    /* 저녁만 교대 — 그 달의 저녁 교대자를 한 줄씩 메모에 적는다 */
+    for(var d3=1; d3<=lastDayOf(year, month); d3++){
+      var k3 = y4 + "-" + mm + "-" + pad2(d3);
+      var ev3 = eveOfRec(schedule[k3]);
+      if(!ev3) continue;
+      out.push({ sort:k3, ord:2, text:"◎ 저녁교대(" + shortMD(k3) + " " + ev3.who + " " + ev3.time + ")" });
+    }
     out.sort(function(a,b){
       if(a.sort !== b.sort) return a.sort < b.sort ? -1 : 1;
       return a.ord - b.ord;
@@ -5969,6 +6227,7 @@ window.__DUTY_BOOT__ = function(){
     else if(r.hol && r.hol.k === "co") c = "co";
     var nCls = "n" + (c ? " " + c : "");
     var nmHtml;
+    var ev = eveOfRec(r);
     if(r.kind === "off"){
       /* 당직 없는 휴무일 — 신정·설날·추석 이름을 성명 칸 가운데에 */
       nmHtml = pyName(offLabel(r));
@@ -5978,13 +6237,16 @@ window.__DUTY_BOOT__ = function(){
       if(r.curs.length > 1) nCls += " n-m" + r.curs.length;
       nmHtml = '<span class="nmblk">' + r.curs.map(function(nm){
         return '<span class="nmx">' + pyName(nm) + '</span>';
-      }).join("") + '</span>';
+      }).join("") + '</span>'
+        + (ev ? '<span class="nm-eve">' + esc("저녁 " + ev.who) + '</span>' : '');
     }
-    if(recHas(r, hlTarget)) nCls += (r.kind === "holiday") ? " mh" : " mw";
+    if(recHas(r, hlTarget) || recEveHas(r, hlTarget)) nCls += (r.kind === "holiday") ? " mh" : " mw";
+    var noteTxt = rowNote(r);
+    if(ev) noteTxt = noteTxt ? noteTxt + " · 저녁 " + ev.time : "저녁 " + ev.time;
     return '<td class="d ' + c + '">' + d + '</td>'
       + '<td class="w ' + c + '">' + DOW[r.dow] + '</td>'
       + '<td class="' + nCls + '">' + nmHtml + '</td>'
-      + '<td class="r ' + c + '">' + esc(rowNote(r)) + '</td>';
+      + '<td class="r ' + c + '">' + esc(noteTxt) + '</td>';
   }
 
   /* 결재란 —  /* 결재란 — 표시가 꺼져 있으면 아예 그리지 않고, 1~3칸을 입력한 직책으로 그린다 */
@@ -6015,6 +6277,14 @@ window.__DUTY_BOOT__ = function(){
   function wcNoteOf(r){
     if(!r || r.kind !== "holiday" || !r.hol || !r.hol.n) return "";
     return String(r.hol.n);
+  }
+  /* 인쇄 비고 — 공휴일 이름과 저녁 교대 시간을 함께 */
+  function wcPrintNote(r){
+    if(!r) return "";
+    var base = wcNoteOf(r);
+    var ev = eveOfRec(r);
+    if(!ev) return base;
+    return base ? base + " · 저녁 " + ev.time : "저녁 " + ev.time;
   }
   function monthClassicPrintHtml(){
     var y = curYear, m = viewMonth;
@@ -6059,18 +6329,20 @@ window.__DUTY_BOOT__ = function(){
             inner = '<span class="wc-off">' + esc(offLabel(rec2)) + '</span>';
           } else {
             var names = (rec2.curs || []).slice(0, 3);
+            var evC = eveOfRec(rec2);
             nCls += " wc-n" + Math.min(3, Math.max(1, (rec2.curs || []).length));
             inner = names.map(function(nm, i){
               return '<span class="wc-name' + (i === 1 ? ' wc-name2' : '') + (nm === hlTarget ? ' wc-hl' : '') + '">' + esc(nm) + '</span>';
-            }).join("");
+            }).join("")
+              + (evC ? '<span class="wc-eve">' + esc("저녁 " + evC.who) + '</span>' : '');
           }
         }
         h += '<td class="' + nCls + '">' + inner + '</td>';
       }
-      /* 3행 — 메모 (공휴일·기념일 이름) */
+      /* 3행 — 메모 (공휴일·기념일 이름 · 저녁 교대 시간) */
       h += '</tr><tr class="wc-row-note">';
       for(var c3=0; c3<7; c3++){
-        var nt = cells[c3] ? wcNoteOf(cells[c3]) : "";
+        var nt = cells[c3] ? wcPrintNote(cells[c3]) : "";
         h += '<td class="wc-nt">' + (nt ? '<span class="wc-ntx">' + esc(nt) + '</span>' : '') + '</td>';
       }
       h += '</tr>';
@@ -6190,12 +6462,14 @@ window.__DUTY_BOOT__ = function(){
       if(rec.kind === "off") cls.push("off");
       if(rec.dow === 0 || rec.dow === 6) cls.push("wk");
       else if(rec.kind === "holiday") cls.push("pub");
-      if(recHas(rec, hlTarget)) cls.push(rec.kind === "holiday" ? "mhd" : "mwd");
+      if(recHas(rec, hlTarget) || recEveHas(rec, hlTarget)) cls.push(rec.kind === "holiday" ? "mhd" : "mwd");
       if(rec.kind !== "off"){
         cls.push("cnt-" + Math.min(3, Math.max(1, rec.curs.length)));
         if(rec.curs.length > 1) cls.push("multi");
       }
       if(pairMode && ck === pairSrc) cls.push("pair-sel");
+      var evG = eveOfRec(rec);
+      if(evG) cls.push("has-eve");
       var tip, cell;
       if(rec.kind === "off"){
         tip = rec.off || offLabel(rec);
@@ -6205,12 +6479,14 @@ window.__DUTY_BOOT__ = function(){
           + '</div>';
       } else {
         tip = recNames(rec, "·");
+        if(evG) tip += " · 저녁 " + evG.who + " " + evG.time;
         if(isSwapped(rec)) tip += " · " + swappedDiff(rec);
         cell = '<div class="dtin">'
           + '<span class="dd">' + d + '</span>'
           + '<span class="nms">' + rec.curs.map(function(nm){
               return '<span class="nn">' + pyName(nm) + '</span>';
             }).join("") + '</span>'
+          + (evG ? '<span class="ne">' + esc("저녁 " + evG.who) + '</span>' : '')
           + '</div>';
       }
       out += '<td class="dt ' + cls.join(" ") + '" data-date="' + ck + '" title="' + esc(ck + " " + tip) + '">' + cell + '</td>';
@@ -6741,6 +7017,8 @@ window.__DUTY_BOOT__ = function(){
       } else {
         var txt = head + (r.curs || []).join("·");
         if(r.kind === "holiday") txt += (r.hol && r.hol.n) ? " (휴일·" + r.hol.n + ")" : " (휴일)";
+        var evS = eveOfRec(r);
+        if(evS) txt += " · 저녁 " + evS.who + " " + evS.time;
         lines.push(txt);
       }
     }
@@ -6904,17 +7182,32 @@ window.__DUTY_BOOT__ = function(){
     list.forEach(function(r){
       var isHol = (r.kind === "holiday");
       var rg = icsRangeOf(isHol);
+      var evI = eveOfRec(r);
+      var eveOnly = false;
+      if(evI){
+        var ep = parseEveTime(evI.time) || parseEveTime(EVE_DEF_TIME);
+        var inDay = (r.curs || []).indexOf(who) >= 0;
+        if(evI.who === who && !inDay){
+          rg = { s: ep.start.replace(":", ""), e: ep.end.replace(":", "") };
+          eveOnly = true;
+        } else if(evI.who !== who && inDay){
+          rg = { s: rg.s, e: ep.start.replace(":", "") };   /* 주간 근무는 저녁 교대 시작 시각에 끝난다 */
+        }
+      }
       var d8 = r.key.replace(/-/g, "");
       lines.push("BEGIN:VEVENT");
       lines.push("UID:duty-" + d8 + "-" + icsHash(who) + "@duty-roster");
       lines.push("DTSTAMP:" + stamp);
       lines.push("DTSTART;TZID=Asia/Seoul:" + d8 + "T" + rg.s + "00");
       lines.push("DTEND;TZID=Asia/Seoul:" + d8 + "T" + rg.e + "00");
-      lines.push("SUMMARY:" + icsText(icsSummary(isHol)));
+      lines.push("SUMMARY:" + icsText(icsSummary(isHol) + (eveOnly ? " (저녁 교대)" : "")));
       var descLines = [];
       if(desc) descLines.push(desc);
       var mates = (r.curs || []).filter(function(nm){ return nm !== who; });
-      if(mates.length){
+      if(evI && eveOnly){
+        descLines.push("저녁만 교대 근무: " + evI.time);
+        if(mates.length) descLines.push("주간 당직: " + mates.join(", "));
+      } else if(mates.length){
         if(isPairCfg(r.kind) && (r.curs || []).length === 2){
           /* 정·부 분리 모드 — 동료가 정/부 중 어느 자리인지 함께 적는다 */
           descLines.push("함께 근무: " + mates.map(function(nm){
@@ -6924,6 +7217,7 @@ window.__DUTY_BOOT__ = function(){
           descLines.push("함께 근무: " + mates.join(", "));
         }
       }
+      if(evI && !eveOnly) descLines.push(evI.who === who ? ("저녁 교대 포함: " + evI.time) : ("저녁 교대: " + evI.who + " (" + evI.time + ")"));
       if(descLines.length) lines.push("DESCRIPTION:" + icsText(descLines.join("\n")));
       lines.push("END:VEVENT");
     });
@@ -7150,6 +7444,7 @@ window.__DUTY_BOOT__ = function(){
         ctx.fillRect(x, yD, colW, dH);
         if(inM) cvText(ctx, d, x + colW / 2, yD + dH / 2 + 0.05, 10.5, 800, red ? "#FFFFFF" : "#111111");
         ctx.fillStyle = "#FFFFFF"; ctx.fillRect(x, yN, colW, nH);
+        var evCv = rec ? eveOfRec(rec) : null;
         if(rec){
           if(rec.kind === "off"){
             cvText(ctx, offLabel(rec), x + colW / 2, yN + nH / 2, 11.5, 800, "#B01B2E");
@@ -7157,7 +7452,8 @@ window.__DUTY_BOOT__ = function(){
             var nms = (rec.curs || []).slice(0, 3);
             var ptN = nms.length >= 3 ? 10 : (nms.length === 2 ? 12 : 14);
             var lh = ptN * 25.4 / 72 * (nms.length >= 3 ? 1.2 : (nms.length === 2 ? 1.24 : 1.18));
-            var y0 = yN + nH / 2 - lh * (nms.length - 1) / 2;
+            var nUse = evCv ? nH - 3.8 : nH;
+            var y0 = yN + nUse / 2 + (evCv ? 0.3 : 0) - lh * (nms.length - 1) / 2;
             for(var ni = 0; ni < nms.length; ni++){
               var ny = y0 + ni * lh;
               if(hlTarget && nms[ni] === hlTarget){
@@ -7168,11 +7464,12 @@ window.__DUTY_BOOT__ = function(){
               }
               cvDrawName(ctx, nms[ni], x + colW / 2, ny, ptN, 800, ni === 1 ? "#1B3B8B" : "#111111");
             }
+            if(evCv) cvText(ctx, cvFitText(ctx, "저녁 " + evCv.who, colW - 1.4, 8.4, 800), x + colW / 2, yN + nH - 2.2, 8.4, 800, "#B01B2E");
           }
         }
         ctx.fillStyle = "#FFFFFF"; ctx.fillRect(x, yT, colW, ntH);
         if(rec){
-          var ntx = wcNoteOf(rec);
+          var ntx = wcPrintNote(rec);
           if(ntx) cvText(ctx, cvFitText(ctx, ntx, colW - 2, 8.4, 800), x + colW / 2, yT + ntH / 2 + 0.05, 8.4, 800, NOTE);
         }
       }
@@ -7305,7 +7602,7 @@ window.__DUTY_BOOT__ = function(){
         var rec = schedule[keyOf(y, m, day)];
         var wkend = (rec.dow === 0 || rec.dow === 6);
         var cCls = rec.kind === "off" ? "offc" : (rec.hol ? "pub" : (wkend ? "wk" : ""));
-        var isHL = recHas(rec, hlTarget);
+        var isHL = recHas(rec, hlTarget) || recEveHas(rec, hlTarget);
         for(var k2=0;k2<4;k2++){
           var bg = "#FFFFFF";
           if(k2 === 2 && isHL) bg = rec.kind === "holiday" ? "#FFE4E6" : "#DBEAFE";
@@ -7342,16 +7639,20 @@ window.__DUTY_BOOT__ = function(){
         var wkend2 = (rec2.dow === 0 || rec2.dow === 6);
         var off = rec2.kind === "off";
         var cCls2 = off ? "offc" : (rec2.hol ? "pub" : (wkend2 ? "wk" : ""));
-        var isHL2 = recHas(rec2, hlTarget);
+        var isHL2 = recHas(rec2, hlTarget) || recEveHas(rec2, hlTarget);
+        var evCvB = eveOfRec(rec2);
         var cellCol = cCls2 ? "#334155" : "#0F172A";
         cvText(ctx, day2, cols[b2].x + cols[b2].w/2, midY + 0.05, 9.6, 600, cellCol);
         cvText(ctx, DOW[rec2.dow], cols[b2+1].x + cols[b2+1].w/2, midY + 0.05, 9.2, 600, cCls2 ? "#334155" : "#475569");
         var nmArr = off ? [offLabel(rec2)] : (rec2.curs || []);
         var nColor = isHL2 ? (rec2.kind === "holiday" ? "#BE123C" : "#1D4ED8") : (off ? "#334155" : "#0F172A");
-        cvDrawNames(ctx, nmArr, cols[b2+2].x + cols[b2+2].w/2, midY, cols[b2+2].w - 1.4, 700, nColor);
+        cvDrawNames(ctx, nmArr, cols[b2+2].x + cols[b2+2].w/2, evCvB ? midY - 2.3 : midY, cols[b2+2].w - 1.4, 700, nColor);
+        if(evCvB) cvText(ctx, cvFitText(ctx, "저녁 " + evCvB.who, cols[b2+2].w - 1.4, 7.4, 800), cols[b2+2].x + cols[b2+2].w/2, midY + 4.1, 7.4, 800, "#B01B2E");
         ctx.save();
         ctx.beginPath(); ctx.rect(cols[b2+3].x, ry2, cols[b2+3].w, rowH); ctx.clip();
-        cvText(ctx, cvFitText(ctx, rowNote(rec2), cols[b2+3].w - 2.4, 8.6, 400), cols[b2+3].x + 2, midY + 0.05, 8.6, 400, cCls2 ? "#334155" : "#475569", "left", "middle");
+        var noteTxB = rowNote(rec2);
+        if(evCvB) noteTxB = noteTxB ? noteTxB + " · 저녁 " + evCvB.time : "저녁 " + evCvB.time;
+        cvText(ctx, cvFitText(ctx, noteTxB, cols[b2+3].w - 2.4, 8.6, 400), cols[b2+3].x + 2, midY + 0.05, 8.6, 400, cCls2 ? "#334155" : "#475569", "left", "middle");
         ctx.restore();
       }
     }
@@ -7468,7 +7769,7 @@ window.__DUTY_BOOT__ = function(){
         var rec = schedule[keyOf(y, month, d)];
         var off = rec.kind === "off";
         var wk = (rec.dow === 0 || rec.dow === 6);
-        var isHL = recHas(rec, hlTarget);
+        var isHL = recHas(rec, hlTarget) || recEveHas(rec, hlTarget);
         var bg = "#FFFFFF";
         if(isHL) bg = rec.kind === "holiday" ? "#FFE4E6" : "#DBEAFE";
         else if(off || wk || rec.kind === "holiday") bg = "#FCE7F3";
@@ -8895,7 +9196,7 @@ window.__DUTY_BOOT__ = function(){
     try { document.documentElement.classList.remove("booting"); } catch(e){}
   }
 
-  var FALLBACK = {"updated_at": "2026-12-31 12:37", "team_config": {"members": ["김태형", "최태희", "윤성욱", "박재석", "권영규", "허권", "나경호", "이선호", "김동균", "이성천", "조승현", "이종필", "이원재"], "startDate": "2027-01-01", "startWd": "", "startHd": ""}, "roster_meta": {"branch": "현대차 성남지점", "corp": "", "wdTime": "08:30 ~ 20:00", "hdTime": "09:00 ~ 18:00", "notice": "퇴근, 전시장 Mac컴퓨터는 항상 켜두시기 바랍니다", "signEnabled": "1", "signCount": "2", "monthTpl": "classic", "approver1": "운영팀장", "approver2": "지점장", "approver3": "대표", "sign1": "운영팀장", "sign2": "지점장"}, "overrides": {"swap_2027-01-06": "조승현", "swap_2027-01-08": "[\"박재석\"]", "swap_2027-01-29": "[\"이선호\"]"}};
+  var FALLBACK = {"updated_at": "2027-01-02 10:42", "team_config": {"members": ["김태형", "최태희", "윤성욱", "박재석", "권영규", "허권", "나경호", "이선호", "김동균", "이성천", "조승현", "이종필", "이원재"], "startDate": "2027-01-01", "startWd": "", "startHd": ""}, "roster_meta": {"branch": "현대차 성남지점", "corp": "", "wdTime": "08:30 ~ 20:00", "hdTime": "09:00 ~ 18:00", "notice": "퇴근, 전시장 Mac컴퓨터는 항상 켜두시기 바랍니다", "signEnabled": "1", "signCount": "2", "monthTpl": "classic", "approver1": "운영팀장", "approver2": "지점장", "approver3": "대표", "sign1": "운영팀장", "sign2": "지점장"}, "overrides": {"eve_2027-01-04": "{\"who\": \"박재석\", \"time\": \"17:30~20:00\"}", "eve_2027-01-08": "{\"who\": \"최태희\", \"time\": \"17:30~20:00\"}", "swap_2027-01-06": "조승현", "swap_2027-01-08": "[\"박재석\"]", "swap_2027-01-29": "[\"이선호\"]"}};
   var settled = false;
   var timer = setTimeout(function(){
     if(settled) return;
